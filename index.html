@@ -19,7 +19,7 @@
 
 <!-- ==================== 첫 화면 ==================== -->
 <header class="hero">
-  <canvas id="terrain" role="img" aria-label="Animated point cloud: a four-legged robot walks a loop over hilly terrain, mapping only the narrow wedge its LiDAR can see."></canvas>
+  <canvas id="terrain" role="img" aria-label="Animated point cloud: an uncrewed boat explores a bay, choosing where to go next and mapping the coast with LiDAR and the seabed with sonar."></canvas>
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#news">News</a>
@@ -49,8 +49,8 @@
   <div>
     <h2>About</h2>
     <p>I am a Ph.D. student at <a href="https://www.vt.edu/">Virginia Tech</a>, advised by
-      <a href="https://mingijeong.github.io/">Prof. Mingi Jeong</a> in the Field Robotics Laboratory.</p>
-    <p>Before that, I was a SLAM &amp; Perception Engineer at <a href="https://www.riibotics.com/">Riibotics</a>,
+      Prof. Mingi Jeong in the Field Robotics Laboratory.</p>
+    <p>Before that, I was a SLAM &amp; Perception Engineer at Riibotics,
       where I developed multi-LiDAR SLAM and pallet detection for autonomous forklifts. I received my M.S. and B.S.
       in Robotics from Keimyung University, advised by Prof. Seonghun Hong during my master's.</p>
     <p class="topics"><strong>Research interests:</strong> SLAM, active exploration, robotic perception, marine
@@ -82,17 +82,17 @@
       <h3><a href="https://doi.org/10.1016/j.robot.2025.105315">Terrain-based place recognition for LiDAR SLAM of quadruped robots with limited field-of-view measurements</a></h3>
       <p class="authors"><strong>Roun Lee</strong>, Seonghun Hong, Sukmin Yoon</p>
       <p class="venue">Robotics and Autonomous Systems, vol. 198, 2026. Earlier version at Ubiquitous Robots (UR), 2024.</p>
+      <p>Solid-state LiDARs are light and affordable, but with a narrow field of view the same place can look completely different depending on where the robot faces. That makes place recognition, a key part of SLAM, difficult. We recognize places from the terrain under the robot's feet instead.</p>
     </div>
     <ol class="steps">
       <li><img src="images/terrain-1-feel.svg" alt="A four-legged robot climbs steps. Its LiDAR sees a narrow wedge ahead; orange dots mark where its feet touched the ground." width="320" height="210">
-        <p><strong>Feel.</strong> A 70° LiDAR often sees too little to recognize a place, but the robot's feet still feel every ramp and step.</p></li>
+        <p><strong>Feel.</strong> Foot contacts pick out distinctive terrain, such as ramps and steps.</p></li>
       <li><img src="images/terrain-2-rebuild.svg" alt="A stepped surface reconstructed between two rows of sparse foot contact points." width="320" height="210">
-        <p><strong>Rebuild.</strong> Gaussian process regression turns the sparse footholds into a terrain surface.</p></li>
+        <p><strong>Rebuild.</strong> Gaussian process regression turns the sparse footholds into a surface.</p></li>
       <li><img src="images/terrain-3-match.svg" alt="Two laps of the same path drawn one above the other, with the same ramp and step linked between them." width="320" height="210">
-        <p><strong>Match.</strong> Surfaces are aligned with earlier ones. When the shapes agree, the robot has been here before.</p></li>
+        <p><strong>Match.</strong> The surface is aligned and compared with earlier ones to find revisited places.</p></li>
     </ol>
     <div>
-      <p>Outdoors, over about 300 m, this cut the mean trajectory error to <strong>1.26 m</strong>, compared with 2.32 m for the best of the other LiDAR methods tested and 4.12 m without loop closure.</p>
       <p class="links"><a href="https://doi.org/10.1016/j.robot.2025.105315">Journal (RAS 2026)</a><a href="https://doi.org/10.1109/UR61395.2024.10597524">Conference (UR 2024)</a></p>
       <details><summary>BibTeX</summary><pre>@article{lee2026terrain,
   title   = {Terrain-based place recognition for {LiDAR} {SLAM} of quadruped robots with limited field-of-view measurements},
@@ -121,7 +121,7 @@
       <h3><a href="https://doi.org/10.7746/jkros.2023.18.2.135">LiDAR-based mapping considering laser reflectivity in indoor environments</a></h3>
       <p class="authors"><strong>Roun Lee</strong>, Jeonghong Park, Seonghun Hong</p>
       <p class="venue">Journal of Korea Robotics Society, vol. 18, no. 2, 2023</p>
-      <p>Checks laser reflectivity to discard unreliable returns before they reach SLAM, then fills the gaps left in the map with Gaussian process regression.</p>
+      <p>LiDAR measurements become unreliable on indoor surfaces with different reflectivity. We discard the suspect ones before they reach SLAM and fill the gaps in the map with Gaussian process regression.</p>
       <p class="links"><a href="https://doi.org/10.7746/jkros.2023.18.2.135">Paper</a></p>
       <details><summary>BibTeX</summary><pre>@article{lee2023lidar,
   title   = {{LiDAR}-based Mapping Considering Laser Reflectivity in Indoor Environments},
