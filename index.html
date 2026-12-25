@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roun Lee | Robotics</title>
+<meta name="description" content="Roun Lee is a Ph.D. student at Virginia Tech working on LiDAR SLAM, place recognition, and robot perception.">
+<meta property="og:title" content="Roun Lee | Robotics">
+<meta property="og:description" content="Ph.D. student at Virginia Tech working on LiDAR SLAM, place recognition, and robot perception.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- ==================== 첫 화면 ==================== -->
+<header class="hero">
+  <canvas id="terrain" role="img" aria-label="Animated point cloud: a four-legged robot walks a loop over hilly terrain, mapping only the narrow wedge its LiDAR can see."></canvas>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+  </nav>
+  <div class="intro">
+    <h1>Roun Lee</h1>
+    <p class="role">Ph.D. student, Virginia Tech</p>
+    <!-- 연구 질문: 본인의 말로 다듬으세요 -->
+    <p class="question">How can robots localize and map reliably when their sensors see only part of the world?</p>
+    <p class="links">
+      <a id="email" href="#about">Email</a>
+      <a href="https://github.com/LEEROUN125">GitHub</a>
+      <!-- 링크가 준비되면 아래 주석을 풀고 주소를 바꾸세요
+      <a href="files/CV_RounLee.pdf">CV</a>
+      <a href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/YOUR_ID">LinkedIn</a>
+      -->
+    </p>
+  </div>
+</header>
+
+<main>
+<!-- ==================== 소개 ==================== -->
+<section id="about" class="about">
+  <div>
+    <h2>About</h2>
+    <p>I am a Ph.D. student at <a href="https://www.vt.edu/">Virginia Tech</a>, advised by
+      <a href="https://mingijeong.github.io/">Prof. Mingi Jeong</a> in the Field Robotics Laboratory.</p>
+    <p>Before that, I was a SLAM &amp; Perception Engineer at <a href="https://www.riibotics.com/">Riibotics</a>,
+      where I developed multi-LiDAR SLAM and pallet detection for autonomous forklifts. I received my M.S. and B.S.
+      in Robotics from Keimyung University, advised by Prof. Seonghun Hong during my master's.</p>
+    <p>My work so far has focused on what LiDAR SLAM can do when the sensor falls short: a narrow field of view on a
+      walking robot, or surfaces that return unreliable measurements.</p>
+    <p class="topics"><strong>Research interests:</strong> mobile robotics, marine robotics, SLAM, robotic perception,
+      machine learning, physical AI</p>
+  </div>
+  <!-- 사진: images/profile.png 로 저장하면 자동으로 표시됩니다 (세로 사진, 가로 600px 이상 권장) -->
+  <div class="photo"><span aria-hidden="true">RL</span><img src="images/profile.png" alt="Portrait of Roun Lee" onerror="this.remove()"></div>
+</section>
+
+<!-- ==================== 소식: 새 항목은 맨 위에 추가 ==================== -->
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time datetime="2026-08">Aug 2026</time><span>Started my Ph.D. at Virginia Tech.</span></li>
+    <li><time datetime="2026-04">Apr 2026</time><span>Our paper on terrain-based place recognition is out in <a href="https://doi.org/10.1016/j.robot.2025.105315"><em>Robotics and Autonomous Systems</em></a>.</span></li>
+    <li><time datetime="2025-02">Feb 2025</time><span>Received my M.S. in Robotics from Keimyung University and joined Riibotics as a SLAM &amp; Perception Engineer.</span></li>
+    <li><time datetime="2024-06">Jun 2024</time><span>Our paper on place recognition for quadruped robots appeared at <a href="https://doi.org/10.1109/UR61395.2024.10597524">UR 2024</a> in New York.</span></li>
+  </ul>
+</section>
+
+<!-- ==================== 논문 ====================
+  새 논문: <article> 하나를 복사해 맨 위에 붙이고 내용을 바꾸세요.
+  그림은 images/ 에 넣습니다. 지금 그림은 개념도이니 논문 그림이나 GIF로 교체하세요. -->
+<section id="publications">
+  <h2>Publications</h2>
+
+  <article class="feature">
+    <div>
+      <h3><a href="https://doi.org/10.1016/j.robot.2025.105315">Terrain-based place recognition for LiDAR SLAM of quadruped robots with limited field-of-view measurements</a></h3>
+      <p class="authors"><strong>Roun Lee</strong>, Seonghun Hong, Sukmin Yoon</p>
+      <p class="venue">Robotics and Autonomous Systems, vol. 198, 2026. Earlier version at Ubiquitous Robots (UR), 2024.</p>
+    </div>
+    <ol class="steps">
+      <li><img src="images/terrain-1-feel.svg" alt="A four-legged robot climbs steps. Its LiDAR sees a narrow wedge ahead; orange dots mark where its feet touched the ground." width="320" height="210">
+        <p><strong>Feel.</strong> A 70° LiDAR often sees too little to recognize a place, but the robot's feet still feel every ramp and step.</p></li>
+      <li><img src="images/terrain-2-rebuild.svg" alt="A stepped surface reconstructed between two rows of sparse foot contact points." width="320" height="210">
+        <p><strong>Rebuild.</strong> Gaussian process regression turns the sparse footholds into a terrain surface.</p></li>
+      <li><img src="images/terrain-3-match.svg" alt="Two laps of the same path drawn one above the other, with the same ramp and step linked between them." width="320" height="210">
+        <p><strong>Match.</strong> Surfaces are aligned with earlier ones. When the shapes agree, the robot has been here before.</p></li>
+    </ol>
+    <div>
+      <p>Outdoors, over about 300 m, this cut the mean trajectory error to <strong>1.26 m</strong>, compared with 2.32 m for the best of the other LiDAR methods tested and 4.12 m without loop closure.</p>
+      <p class="links"><a href="https://doi.org/10.1016/j.robot.2025.105315">Journal (RAS 2026)</a><a href="https://doi.org/10.1109/UR61395.2024.10597524">Conference (UR 2024)</a></p>
+      <details><summary>BibTeX</summary><pre>@article{lee2026terrain,
+  title   = {Terrain-based place recognition for {LiDAR} {SLAM} of quadruped robots with limited field-of-view measurements},
+  author  = {Lee, Roun and Hong, Seonghun and Yoon, Sukmin},
+  journal = {Robotics and Autonomous Systems},
+  volume  = {198},
+  pages   = {105315},
+  year    = {2026},
+  doi     = {10.1016/j.robot.2025.105315}
+}
+
+@inproceedings{lee2024terrain,
+  title     = {Terrain-based Place Recognition for Quadruped Robots with Limited Field-of-view {LiDAR}},
+  author    = {Lee, Roun and Hong, Seonghun and Yoon, Sukmin},
+  booktitle = {2024 21st International Conference on Ubiquitous Robots (UR)},
+  pages     = {545--549},
+  year      = {2024},
+  doi       = {10.1109/UR61395.2024.10597524}
+}</pre></details>
+    </div>
+  </article>
+
+  <article>
+    <img src="images/jkros2023.svg" alt="Concept drawing: laser beams hit a wall; returns from a reflective panel are discarded and the gap is filled" width="320" height="200">
+    <div>
+      <h3><a href="https://doi.org/10.7746/jkros.2023.18.2.135">LiDAR-based mapping considering laser reflectivity in indoor environments</a></h3>
+      <p class="authors"><strong>Roun Lee</strong>, Jeonghong Park, Seonghun Hong</p>
+      <p class="venue">Journal of Korea Robotics Society, vol. 18, no. 2, 2023</p>
+      <p>Checks laser reflectivity to discard unreliable returns before they reach SLAM, then fills the gaps left in the map with Gaussian process regression.</p>
+      <p class="links"><a href="https://doi.org/10.7746/jkros.2023.18.2.135">Paper</a></p>
+      <details><summary>BibTeX</summary><pre>@article{lee2023lidar,
+  title   = {{LiDAR}-based Mapping Considering Laser Reflectivity in Indoor Environments},
+  author  = {Lee, Roun and Park, Jeonghong and Hong, Seonghun},
+  journal = {Journal of Korea Robotics Society},
+  volume  = {18},
+  number  = {2},
+  pages   = {135--142},
+  year    = {2023},
+  doi     = {10.7746/jkros.2023.18.2.135}
+}</pre></details>
+    </div>
+  </article>
+</section>
+
+<!-- ==================== 경력 ==================== -->
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="rows">
+    <li><span class="when">Aug 2026 – present</span><div><strong>Virginia Tech</strong><br>Ph.D. student, Field Robotics Laboratory</div></li>
+    <li><span class="when">Feb 2025 – May 2026</span><div><strong>Riibotics Inc.</strong><br>SLAM &amp; Perception Engineer</div></li>
+    <li><span class="when">2023 – 2025</span><div><strong>Keimyung University</strong><br>M.S. in Robotics, Robotic Intelligence and Perception Laboratory</div></li>
+    <li><span class="when">Feb 2023</span><div><strong>Keimyung University</strong><br>B.S. in Robotics</div></li>
+    <li><span class="when">Jan – Feb 2022</span><div><strong>Korea Research Institute of Ships &amp; Ocean Engineering (KRISO)</strong><br>Research intern, ROS-based communication for underwater vessels</div></li>
+  </ul>
+</section>
+
+<section class="pair">
+  <div>
+    <h2>Honors</h2>
+    <ul>
+      <li>2nd place, Capstone Design Award, Keimyung University, 2022</li>
+      <li>Academic Excellence Scholarship, Keimyung University, six semesters</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Reviewing</h2>
+    <ul>
+      <li>IEEE Robotics and Automation Letters (RA-L), 2024</li>
+      <li>Intelligent Service Robotics, 2026</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><p>© 2026 Roun Lee. Last updated December 2026.</p></footer>
+<script src="main.js"></script>
+</body>
+</html>
