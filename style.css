@@ -60,15 +60,13 @@ details{margin-top:10px}
 summary{cursor:pointer;color:var(--soft);font-size:15px;padding-block:6px;width:max-content}
 pre{overflow-x:auto;margin:6px 0 0;padding:14px 16px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:light-dark(#f8f2f0,#281c21);border-radius:6px}
 
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.pair li{padding-block:11px;border-top:1px solid var(--line)}
 footer{margin-top:72px;padding-block:28px;background:var(--maroon);color:var(--cream)}footer p{margin:0;font-size:15px}
 
 @media(max-width:720px){
   body{font-size:16px}
   nav{gap:0 18px}
   .intro{padding-bottom:270px}
-  .about,.pair,article{grid-template-columns:minmax(0,1fr);gap:24px}
+  .about,article{grid-template-columns:minmax(0,1fr);gap:24px}
   .photo{width:130px;grid-row:1}
   article img{max-width:420px}
   .steps{grid-template-columns:minmax(0,1fr)}
